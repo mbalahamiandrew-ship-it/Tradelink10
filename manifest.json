@@ -1,0 +1,26 @@
+{
+  "name": "Tradelink Tanzania",
+  "short_name": "Tradelink",
+  "description": "Biashara Yako. Mahali Pako. — Tanzania's Marketplace",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0D1B2A",
+  "theme_color": "#00A651",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/00A651/FFFFFF?text=TL",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512/00A651/FFFFFF?text=TL",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["shopping", "business"],
+  "lang": "sw"
+}

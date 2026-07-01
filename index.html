@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tradelink – Biashara Yako. Mahali Pako.</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#00A651"/>
+<link rel="stylesheet" href="style.css"/>
+<style>
+
+/* ── TOP NAV ── */
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #0D1B2A;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topnav-logo { font-size:20px; font-weight:900; color:#fff; text-decoration:none; flex-shrink:0; }
+.topnav-logo span { color:#00A651; }
+.topnav-search {
+  flex:1; display:flex; background:#fff; border-radius:8px;
+  overflow:hidden; min-width:0;
+}
+.topnav-search input {
+  flex:1; border:none; outline:none; padding:9px 12px;
+  font-size:14px; color:#0D1B2A; font-family:inherit; min-width:0;
+  background:transparent;
+}
+.topnav-search input::placeholder { color:#999; }
+.topnav-search button {
+  background:#00A651; border:none; padding:0 14px;
+  color:#fff; font-size:16px; cursor:pointer; flex-shrink:0;
+}
+.topnav-auth { display:flex; gap:6px; flex-shrink:0; }
+.topnav-btn {
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  background:transparent; border:1.5px solid rgba(255,255,255,0.18);
+  border-radius:8px; padding:4px 10px; cursor:pointer;
+  text-decoration:none; color:#fff; min-width:54px;
+  font-family:inherit; transition:all 0.2s;
+}
+.topnav-btn:hover { border-color:#00A651; }
+.topnav-btn .ti { font-size:17px; line-height:1; }
+.topnav-btn .tl { font-size:10px; font-weight:700; color:#8A9BB0; }
+.topnav-btn.green { background:#00A651; border-color:#00A651; }
+.topnav-btn.green .tl { color:rgba(255,255,255,0.8); }
+
+/* ── CATEGORY NAV BAR ── */
+.catnav {
+  display:flex; gap:0; overflow-x:auto; background:#0a1520;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  padding:0 16px; scrollbar-width:none;
+}
+.catnav::-webkit-scrollbar { display:none; }
+.catnav-item {
+  position:relative; flex-shrink:0;
+}
+.catnav-btn {
+  display:flex; align-items:center; gap:5px; padding:10px 14px;
+  font-size:13px; font-weight:600; color:#8A9BB0; cursor:pointer;
+  white-space:nowrap; border-bottom:2px solid transparent;
+  background:none; border-top:none; border-left:none; border-right:none;
+  border-bottom:2px solid transparent;
+  font-family:inherit; transition:all 0.2s;
+}
+.catnav-btn:hover, .catnav-item:hover .catnav-btn {
+  color:#fff; border-bottom-color:#00A651;
+}
+.catnav-drop {
+  display:none; position:absolute; top:100%; left:0;
+  background:#112236; border:1px solid rgba(255,255,255,0.1);
+  border-top:2px solid #00A651; border-radius:0 0 12px 12px;
+  padding:16px; min-width:220px; z-index:200;
+  box-shadow:0 16px 40px rgba(0,0,0,0.4);
+}
+.catnav-item:hover .catnav-drop { display:block; }
+.catnav-drop-title {
+  font-size:11px; font-weight:700; color:#00A651;
+  letter-spacing:1.5px; text-transform:uppercase;
+  margin-bottom:10px; padding-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.catnav-drop a {
+  display:flex; align-items:center; gap:8px;
+  padding:8px 10px; border-radius:7px; font-size:13px;
+  color:#8A9BB0; text-decoration:none; transition:all 0.15s;
+}
+.catnav-drop a:hover { background:rgba(0,166,81,0.1); color:#fff; }
+.catnav-drop a span { font-size:17px; }
+.catnav-drop.wide { min-width:420px; }
+.catnav-drop.wide .drop-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:2px 12px;
+}
+
+/* ── HERO ── */
+.hero {
+  padding:56px 20px 48px;
+  text-align:center;
+  max-width:720px;
+  margin:0 auto;
+}
+.hero-badge {
+  display:inline-block;
+  background:rgba(0,166,81,0.12); border:1px solid rgba(0,166,81,0.35);
+  color:#00A651; font-size:11px; font-weight:700;
+  letter-spacing:2px; padding:5px 16px; border-radius:100px;
+  margin-bottom:22px; text-transform:uppercase;
+}
+.hero h1 {
+  font-size:clamp(32px,7vw,60px); font-weight:900;
+  line-height:1.08; letter-spacing:-1px; margin-bottom:16px;
+}
+.hero h1 .green { color:#00A651; }
+.hero p {
+  font-size:clamp(14px,3vw,17px); color:#8A9BB0;
+  line-height:1.75; max-width:500px; margin:0 auto 32px;
+}
+.hero-search {
+  display:flex; background:#162333;
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:12px; overflow:hidden;
+  max-width:540px; margin:0 auto 16px;
+}
+.hero-search:focus-within { border-color:#00A651; }
+.hero-search input {
+  flex:1; background:transparent; border:none; outline:none;
+  padding:14px 18px; font-size:15px; color:#fff;
+  font-family:inherit;
+}
+.hero-search select {
+  background:rgba(255,255,255,0.05); border:none;
+  border-left:1px solid rgba(255,255,255,0.1);
+  color:#8A9BB0; padding:0 12px; font-size:13px;
+  font-family:inherit; outline:none; cursor:pointer;
+  display:none;
+}
+.hero-search button {
+  background:#00A651; border:none; padding:0 24px;
+  color:#fff; font-size:14px; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:background 0.2s;
+  white-space:nowrap;
+}
+.hero-search button:hover { background:#00C96A; }
+.hero-stats { display:flex; justify-content:center; gap:40px; margin-top:36px; }
+.stat { text-align:center; }
+.stat-n { font-size:26px; font-weight:900; color:#00A651; line-height:1; margin-bottom:3px; }
+.stat-l { font-size:12px; color:#8A9BB0; }
+
+/* ── SECTIONS ── */
+.section { max-width:1200px; margin:0 auto; padding:44px 20px; }
+.sec-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:20px;
+}
+.sec-head h2 { font-size:clamp(18px,4vw,24px); font-weight:800; }
+.sec-head h2 span { color:#00A651; }
+.sec-link { font-size:13px; color:#00A651; font-weight:600; text-decoration:none; }
+.sec-link:hover { text-decoration:underline; }
+
+/* ── CATEGORY CARDS WITH IMAGES ── */
+.cat-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(160px,1fr));
+  gap:14px;
+}
+.cat-card {
+  border-radius:14px; overflow:hidden; cursor:pointer;
+  transition:all 0.25s; text-decoration:none; display:block;
+  color:#fff; position:relative; aspect-ratio:4/3;
+  background:#162333;
+}
+.cat-card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(0,0,0,0.4); }
+.cat-card:hover .cat-img { transform:scale(1.06); }
+.cat-img {
+  width:100%; height:100%; object-fit:cover;
+  transition:transform 0.35s; display:block;
+}
+.cat-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+}
+.cat-info { position:absolute; bottom:0; left:0; right:0; padding:12px; }
+.cat-name { font-size:12px; font-weight:800; display:block; margin-bottom:2px; }
+.cat-sub  { font-size:10px; color:rgba(255,255,255,0.65); }
+.cat-hot {
+  position:absolute; top:8px; left:8px;
+  background:#00A651; color:#fff; font-size:9px;
+  font-weight:800; padding:2px 7px; border-radius:100px;
+}
+
+/* ── LISTING CARDS ── */
+.listing-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+  gap:16px;
+}
+.listing-card {
+  background:#162333; border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px; overflow:hidden; transition:all 0.2s;
+  display:block; color:#fff; text-decoration:none;
+}
+.listing-card:hover { transform:translateY(-3px); border-color:#00A651; }
+.listing-thumb {
+  height:150px; background:#1e3a52;
+  display:flex; align-items:center; justify-content:center; font-size:52px;
+}
+.listing-body { padding:14px; }
+.listing-title { font-size:13px; font-weight:700; margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.listing-price { font-size:16px; font-weight:900; color:#00A651; margin-bottom:6px; }
+.listing-meta { display:flex; justify-content:space-between; font-size:11px; color:#8A9BB0; }
+.listing-badge { background:rgba(0,166,81,0.12); color:#00A651; font-size:10px; font-weight:700; padding:2px 8px; border-radius:100px; }
+
+/* ── CTA CARDS ── */
+.cta-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.cta-card { border-radius:16px; padding:36px 28px; position:relative; overflow:hidden; }
+.cta-card.green { background:linear-gradient(135deg,#00A651,#006B35); }
+.cta-card.blue  { background:linear-gradient(135deg,#1A7FD4,#0D4E8A); }
+.cta-card h3 { font-size:20px; font-weight:800; margin-bottom:8px; }
+.cta-card p  { font-size:13px; opacity:0.85; line-height:1.6; margin-bottom:20px; }
+.cta-card .cta-btn {
+  background:#fff; border:none; padding:11px 22px;
+  border-radius:8px; font-size:13px; font-weight:800;
+  cursor:pointer; text-decoration:none; display:inline-block;
+  transition:opacity 0.2s;
+}
+.cta-card.green .cta-btn { color:#005c2a; }
+.cta-card.blue  .cta-btn { color:#0a3d6e; }
+.cta-bg { position:absolute; right:20px; bottom:8px; font-size:72px; opacity:0.15; }
+
+/* ── FOOTER ── */
+.footer {
+  background:#0a1520;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding:40px 20px 20px;
+  margin-top:0;
+}
+.footer-grid {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:28px; margin-bottom:32px;
+}
+.footer-brand-name { font-size:20px; font-weight:900; margin-bottom:10px; }
+.footer-brand-name span { color:#00A651; }
+.footer-desc { font-size:13px; color:#8A9BB0; line-height:1.7; margin-bottom:14px; max-width:260px; }
+.footer-socials { display:flex; gap:8px; }
+.footer-socials a {
+  background:rgba(255,255,255,0.07); border-radius:7px;
+  padding:7px 11px; font-size:15px; text-decoration:none;
+}
+.footer-col h4 { font-size:12px; font-weight:800; color:#fff; margin-bottom:12px; letter-spacing:0.5px; }
+.footer-col a { display:block; font-size:13px; color:#8A9BB0; text-decoration:none; margin-bottom:7px; }
+.footer-col a:hover { color:#00A651; }
+.footer-col span { display:block; font-size:13px; color:#8A9BB0; margin-bottom:7px; }
+.footer-bottom {
+  max-width:1100px; margin:0 auto;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:18px;
+  display:flex; justify-content:space-between;
+  align-items:center; flex-wrap:wrap; gap:10px;
+}
+.footer-bottom p { font-size:12px; color:#8A9BB0; }
+.footer-bottom p span { color:#00A651; }
+.footer-links { display:flex; gap:16px; }
+.footer-links a { font-size:12px; color:#8A9BB0; text-decoration:none; }
+
+/* ── BOTTOM MOBILE NAV ── */
+.bnav {
+  display:none;
+  position:fixed; bottom:0; left:0; right:0;
+  background:rgba(13,27,42,0.97);
+  backdrop-filter:blur(16px);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:6px 0; z-index:200;
+}
+.bnav-inner { display:flex; justify-content:space-around; align-items:center; max-width:480px; margin:0 auto; }
+.bnav-a {
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:4px 10px; text-decoration:none; color:#8A9BB0;
+  transition:color 0.2s; min-width:50px;
+}
+.bnav-a.act { color:#00A651; }
+.bnav-a:hover { color:#00A651; }
+.bnav-a .bi { font-size:21px; line-height:1; }
+.bnav-a .bl { font-size:10px; font-weight:600; }
+.bnav-post {
+  background:#00A651; border-radius:12px;
+  padding:7px 16px; color:#fff !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width:768px) {
+  .bnav { display:block; }
+  body  { padding-bottom:68px; }
+  .cta-grid { grid-template-columns:1fr; }
+  .hero { padding:40px 16px 36px; }
+  .section { padding:32px 16px; }
+  .catnav { display:none; }
+  .hero-stats { gap:24px; }
+}
+@media (max-width:480px) {
+  .cat-grid { grid-template-columns:repeat(2,1fr); }
+  .listing-grid { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+@media (min-width:769px) {
+  .topnav-auth { display:flex; }
+  .hero-search select { display:block; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<div class="topnav">
+  <a href="index.html" class="topnav-logo">TRADE<span>LINK</span></a>
+  <div class="topnav-search">
+    <input type="text" id="navQ" placeholder="Tafuta bidhaa, huduma..."/>
+    <button onclick="goSearch()">🔍</button>
+  </div>
+  <div class="topnav-auth" id="navBtns"></div>
+</div>
+
+<!-- CATEGORY NAV (desktop only) -->
+<div class="catnav">
+
+  <div class="catnav-item">
+    <button class="catnav-btn">☰ Aina Zote ▾</button>
+    <div class="catnav-drop wide">
+      <div class="catnav-drop-title">Aina Zote</div>
+      <div class="drop-grid">
+        <a href="listings.html?cat=Simu"><span>📱</span> Simu & Elektroniki</a>
+        <a href="listings.html?cat=Nguo"><span>👗</span> Nguo & Mitindo</a>
+        <a href="listings.html?cat=Magari"><span>🚗</span> Magari & Pikipiki</a>
+        <a href="listings.html?cat=Nyumba"><span>🏠</span> Nyumba & Ardhi</a>
+        <a href="listings.html?cat=Huduma"><span>🛠️</span> Huduma za Fundi</a>
+        <a href="listings.html?cat=Chakula"><span>🍎</span> Chakula & Mazao</a>
+        <a href="listings.html?cat=Biashara"><span>💼</span> Biashara & Ofisi</a>
+        <a href="listings.html?cat=Uzuri"><span>💇</span> Uzuri & Afya</a>
+        <a href="listings.html?cat=Elimu"><span>📚</span> Elimu & Mafunzo</a>
+        <a href="listings.html?cat=Matukio"><span>🎉</span> Matukio & Burudani</a>
+        <a href="listings.html?cat=Mifugo"><span>🐄</span> Mifugo & Kilimo</a>
+        <a href="listings.html?cat=Michezo"><span>⚽</span> Michezo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="catnav-item">
+    <button class="catnav-btn">📱 Elektroniki ▾</button>
+    <div class="catnav-drop">
+      <div class="catnav-drop-title">Simu & Elektroniki</div>
+      <a href="listings.html?q=simu"><span>📱</span> Simu za Mkononi</a>
+      <a href="listings.html?q=laptop"><span>💻</span> Laptops & Kompyuta</a>
+      <a href="listings.html?q=tv"><span>📺</span> Televisheni</a>
+      <a href="listings.html?q=earphones"><span>🎧</span> Earphones & Speakers</a>
+      <a href="listings.html?q=camera"><span>📷</span> Kamera</a>
+    </div>
+  </div>
+
+  <div class="catnav-item">
+    <button class="catnav-btn">🚗 Magari ▾</button>
+    <div class="catnav-drop">
+      <div class="catnav-drop-title">Magari & Usafiri</div>
+      <a href="listings.html?q=gari"><span>🚗</span> Magari ya Abiria</a>
+      <a href="listings.html?q=pikipiki"><span>🏍️</span> Pikipiki & Bajaji</a>
+      <a href="listings.html?q=truck"><span>🚛</span> Malori & Lori</a>
+      <a href="listings.html?q=spareparts"><span>🔧</span> Spare Parts</a>
+    </div>
+  </div>
+
+  <div class="catnav-item">
+    <button class="catnav-btn">🏠 Nyumba ▾</button>
+    <div class="catnav-drop">
+      <div class="catnav-drop-title">Nyumba & Ardhi</div>
+      <a href="listings.html?q=pango"><span>🏠</span> Nyumba za Kupanga</a>
+      <a href="listings.html?q=kuuza nyumba"><span>🏡</span> Nyumba za Kuuza</a>
+      <a href="listings.html?q=ardhi"><span>🌍</span> Viwanja & Ardhi</a>
+      <a href="listings.html?q=ofisi"><span>🏢</span> Ofisi za Kupanga</a>
+    </div>
+  </div>
+
+  <div class="catnav-item">
+    <button class="catnav-btn">🛠️ Huduma ▾</button>
+    <div class="catnav-drop">
+      <div class="catnav-drop-title">Huduma za Kitaalamu</div>
+      <a href="listings.html?q=fundi umeme"><span>⚡</span> Fundi Umeme</a>
+      <a href="listings.html?q=fundi bomba"><span>🔧</span> Fundi Bomba</a>
+      <a href="listings.html?q=usafi"><span>🧹</span> Usafi wa Nyumba</a>
+      <a href="listings.html?q=upishi"><span>👨‍🍳</span> Upishi & Catering</a>
+    </div>
+  </div>
+
+  <div class="catnav-item">
+    <a href="listings.html" class="catnav-btn" style="text-decoration:none;">🔥 Mapya</a>
+  </div>
+  <div class="catnav-item">
+    <a href="post-listing.html" class="catnav-btn" style="text-decoration:none;color:#00A651;">+ Weka Tangazo</a>
+  </div>
+
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🇹🇿 Soko la Tanzania</div>
+  <h1>Nunua. Uza.<br/><span class="green">Kua Pamoja.</span></h1>
+  <p>Tradelink inaunganisha wanunuzi na wauzaji nchini Tanzania yote.</p>
+  <div class="hero-search">
+    <input type="text" id="heroQ" placeholder="Tafuta bidhaa au huduma..."/>
+    <select id="heroCat">
+      <option value="">Aina Zote</option>
+      <option>Simu & Elektroniki</option>
+      <option>Magari & Pikipiki</option>
+      <option>Nyumba & Ardhi</option>
+      <option>Nguo & Mitindo</option>
+      <option>Huduma za Fundi</option>
+    </select>
+    <button onclick="heroSearch()">Tafuta</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n" id="sListings">0</div><div class="stat-l">Matangazo</div></div>
+    <div class="stat"><div class="stat-n" id="sSellers">0</div><div class="stat-l">Wauzaji</div></div>
+    <div class="stat"><div class="stat-n">25+</div><div class="stat-l">Mikoa</div></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="sec-head">
+    <h2>Tafuta kwa <span>Aina</span></h2>
+    <a href="listings.html" class="sec-link">Ona Zote →</a>
+  </div>
+  <div class="cat-grid">
+    <a href="listings.html?cat=Simu" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80" alt="Simu"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-hot">HOT</div>
+      <div class="cat-info"><span class="cat-name">Simu & Elektroniki</span><span class="cat-sub">Phones, Laptops, TV</span></div>
+    </a>
+    <a href="listings.html?cat=Magari" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80" alt="Magari"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Magari & Pikipiki</span><span class="cat-sub">Cars, Bikes, Parts</span></div>
+    </a>
+    <a href="listings.html?cat=Nyumba" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=80" alt="Nyumba"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Nyumba & Ardhi</span><span class="cat-sub">Rent, Buy, Land</span></div>
+    </a>
+    <a href="listings.html?cat=Nguo" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Nguo"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Nguo & Mitindo</span><span class="cat-sub">Men, Women, Kids</span></div>
+    </a>
+    <a href="listings.html?cat=Huduma" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=400&q=80" alt="Huduma"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Huduma za Fundi</span><span class="cat-sub">Plumbing, Electric</span></div>
+    </a>
+    <a href="listings.html?cat=Chakula" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80" alt="Chakula"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Chakula & Mazao</span><span class="cat-sub">Fresh, Food, Farm</span></div>
+    </a>
+    <a href="listings.html?cat=Biashara" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Biashara"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Biashara & Ofisi</span><span class="cat-sub">Equipment, Supplies</span></div>
+    </a>
+    <a href="listings.html?cat=Uzuri" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=400&q=80" alt="Uzuri"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Uzuri & Afya</span><span class="cat-sub">Salons, Clinics</span></div>
+    </a>
+    <a href="listings.html?cat=Elimu" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400&q=80" alt="Elimu"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Elimu & Mafunzo</span><span class="cat-sub">Tutors, Courses</span></div>
+    </a>
+    <a href="listings.html?cat=Matukio" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80" alt="Matukio"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Matukio & Burudani</span><span class="cat-sub">Events, DJ, Catering</span></div>
+    </a>
+    <a href="listings.html?cat=Mifugo" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=400&q=80" alt="Mifugo"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Mifugo & Kilimo</span><span class="cat-sub">Animals, Farm Tools</span></div>
+    </a>
+    <a href="listings.html?cat=Michezo" class="cat-card">
+      <img class="cat-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80" alt="Michezo"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-info"><span class="cat-name">Michezo & Burudani</span><span class="cat-sub">Sports, Gaming, Toys</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- RECENT LISTINGS -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-head">
+    <h2>Matangazo <span>Mapya</span></h2>
+    <a href="listings.html" class="sec-link">Ona Yote →</a>
+  </div>
+  <div class="listing-grid" id="recentListings">
+    <p style="color:#8A9BB0;font-size:14px;">Hakuna matangazo bado. <a href="post-listing.html" style="color:#00A651;font-weight:700;">Weka wa kwanza!</a></p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="cta-grid">
+    <div class="cta-card green">
+      <h3>Una kitu cha kuuza?</h3>
+      <p>Weka tangazo lako bure leo na ufikie wanunuzi elfu nchini Tanzania yote.</p>
+      <a href="post-listing.html" class="cta-btn">Anza Kuuza Sasa →</a>
+      <span class="cta-bg">🛒</span>
+    </div>
+    <div class="cta-card blue">
+      <h3>Unatafuta nini leo?</h3>
+      <p>Gundua bidhaa na huduma bora kutoka kwa wauzaji wa kuamini karibu nawe.</p>
+      <a href="listings.html" class="cta-btn">Tafuta Sasa →</a>
+      <span class="cta-bg">🔍</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">TRADE<span>LINK</span></div>
+      <p class="footer-desc">Jukwaa la biashara la Tanzania linaloounganisha wanunuzi na wauzaji nchini yote. Biashara Yako. Mahali Pako.</p>
+      <div class="footer-socials">
+        <a href="#">👍</a><a href="#">📸</a><a href="#">🎵</a><a href="#">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>VIUNGO</h4>
+      <a href="index.html">🏠 Nyumbani</a>
+      <a href="listings.html">📋 Matangazo</a>
+      <a href="post-listing.html">➕ Weka Tangazo</a>
+      <a href="dashboard.html">👤 Dashibodi</a>
+    </div>
+    <div class="footer-col">
+      <h4>MSAADA</h4>
+      <a href="terms.html">ℹ️ Kuhusu Sisi</a>
+      <a href="terms.html">📞 Wasiliana</a>
+      <a href="terms.html">📋 Masharti</a>
+      <a href="terms.html">🔒 Faragha</a>
+    </div>
+    <div class="footer-col">
+      <h4>MAWASILIANO</h4>
+      <span>📧 info@tradelink.co.tz</span>
+      <span>📱 +255 700 000 000</span>
+      <span>📍 Dar es Salaam, TZ</span>
+      <span>🕐 Jumatatu–Ijumaa 8–6pm</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>Tradelink Tanzania</span> · Haki zote zimehifadhiwa</p>
+    <div class="footer-links">
+      <a href="terms.html">Masharti</a>
+      <a href="terms.html">Faragha</a>
+      <a href="terms.html">Wasiliana</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BOTTOM MOBILE NAV -->
+<div class="bnav">
+  <div class="bnav-inner">
+    <a href="index.html" class="bnav-a act"><span class="bi">🏠</span><span class="bl">Nyumbani</span></a>
+    <a href="listings.html" class="bnav-a"><span class="bi">🔍</span><span class="bl">Tafuta</span></a>
+    <a href="post-listing.html" class="bnav-a bnav-post"><span class="bi">➕</span><span class="bl">Weka</span></a>
+    <a href="dashboard.html" class="bnav-a"><span class="bi">👤</span><span class="bl">Akaunti</span></a>
+    <a href="terms.html" class="bnav-a"><span class="bi">💬</span><span class="bl">Msaada</span></a>
+  </div>
+</div>
+
+<script src="utils.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(function(){});
+}
+
+function goSearch() {
+  var q = document.getElementById("navQ").value.trim();
+  window.location.href = q ? "listings.html?q=" + encodeURIComponent(q) : "listings.html";
+}
+document.getElementById("navQ").addEventListener("keyup", function(e) {
+  if (e.key === "Enter") goSearch();
+});
+
+function heroSearch() {
+  var q   = document.getElementById("heroQ").value.trim();
+  var cat = document.getElementById("heroCat").value;
+  var url = "listings.html?";
+  if (q)   url += "q=" + encodeURIComponent(q) + "&";
+  if (cat) url += "cat=" + encodeURIComponent(cat);
+  window.location.href = url;
+}
+document.getElementById("heroQ").addEventListener("keyup", function(e) {
+  if (e.key === "Enter") heroSearch();
+});
+
+window.addEventListener("DOMContentLoaded", function() {
+  // Update nav auth
+  var session = getSession();
+  var nav = document.getElementById("navBtns");
+  if (session) {
+    nav.innerHTML = '<a href="dashboard.html" class="topnav-btn"><span class="ti">👤</span><span class="tl">' + session.firstName + '</span></a>'
+      + '<a href="post-listing.html" class="topnav-btn green"><span class="ti">➕</span><span class="tl">Weka</span></a>';
+  } else {
+    nav.innerHTML = '<a href="login.html" class="topnav-btn"><span class="ti">🔑</span><span class="tl">Ingia</span></a>'
+      + '<a href="register.html" class="topnav-btn green"><span class="ti">👤</span><span class="tl">Jiandikishe</span></a>';
+  }
+
+  // Stats
+  var listings = getListings();
+  var users    = getUsers();
+  document.getElementById("sListings").textContent = listings.length;
+  document.getElementById("sSellers").textContent  = users.length;
+
+  // Recent listings
+  var container = document.getElementById("recentListings");
+  var recent    = listings.slice(-6).reverse();
+  if (recent.length === 0) return;
+  container.innerHTML = "";
+  recent.forEach(function(l) {
+    container.innerHTML += '<a href="listing-detail.html?id=' + l.id + '" class="listing-card">'
+      + '<div class="listing-thumb">' + getCategoryEmoji(l.category) + '</div>'
+      + '<div class="listing-body">'
+      + '<div class="listing-title">' + l.name + '</div>'
+      + '<div class="listing-price">' + formatPrice(l.price) + '</div>'
+      + '<div class="listing-meta"><span>📍 ' + l.region + '</span>'
+      + '<span class="listing-badge">' + l.date + '</span></div>'
+      + '</div></a>';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weka Tangazo – Tradelink</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    .page-header { margin-bottom: 32px; }
+    .page-header h1 {
+      font-size: clamp(24px,5vw,34px);
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .page-header h1 span { color: var(--green); }
+    .page-header p { color: var(--muted); font-size: 15px; }
+
+    /* Form section card */
+    .form-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+    .form-section-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-num {
+      background: var(--green);
+      color: white;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Price input */
+    .price-wrap { position: relative; }
+    .price-wrap .currency {
+      position: absolute;
+      left: 16px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .price-wrap input { padding-left: 60px; }
+
+    /* Char counter */
+    .char-counter {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Upload area */
+    .upload-area {
+      border: 2px dashed rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block;
+    }
+    .upload-area:hover {
+      border-color: var(--green);
+      background: rgba(0,166,81,0.04);
+    }
+    .upload-area input { display: none; }
+    .upload-icon { font-size: 40px; margin-bottom: 12px; }
+    .upload-text { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
+    .upload-hint { font-size: 13px; color: var(--muted); }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--green);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+      letter-spacing: 0.2px;
+    }
+    .submit-btn:hover { background: var(--green2); }
+
+    /* Success */
+    .success-box {
+      display: none;
+      background: rgba(0,166,81,0.1);
+      border: 1px solid rgba(0,166,81,0.3);
+      border-radius: 14px;
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .success-box .s-icon { font-size: 48px; margin-bottom: 12px; }
+    .success-box h3 { color: var(--green); font-size: 20px; margin-bottom: 8px; }
+    .success-box p  { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .success-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 24px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;">
+    <a href="index.html" class="logo">TRADE<span>LINK</span></a>
+    <div class="nav-btns" id="navBtns" style="flex-shrink:0;"></div>
+  </div>
+  <div class="nav-search" style="width:100%;">
+    <input type="text" id="navSearchInput" placeholder="Tafuta bidhaa, huduma..."
+      onkeyup="if(event.key==='Enter'){window.location.href='listings.html?q='+encodeURIComponent(this.value)}"/>
+    <button onclick="window.location.href='listings.html?q='+encodeURIComponent(document.getElementById('navSearchInput').value||'')">🔍</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <a href="index.html" class="back-link">← Rudi Nyumbani</a>
+
+  <div class="page-header">
+    <h1>Weka <span>Tangazo</span> Lako</h1>
+    <p>Jaza fomu hii — bidhaa yako itaonekana kwa wanunuzi Tanzania yote.</p>
+  </div>
+
+  <div id="alertBox" class="alert"></div>
+
+  <!-- Section 1 -->
+  <div class="form-section">
+    <div class="form-section-title">
+      <div class="step-num">1</div> Maelezo ya Msingi
+    </div>
+    <div class="form-group">
+      <label>Jina la Bidhaa <span class="req">*</span></label>
+      <input type="text" id="name"
+        placeholder="Mfano: Samsung Galaxy A54 – 128GB"/>
+    </div>
+    <div class="form-group">
+      <label>Aina ya Tangazo <span class="req">*</span></label>
+      <select id="category">
+        <option value="">Chagua aina...</option>
+        <option>📱 Simu & Elektroniki</option>
+        <option>👗 Nguo & Mitindo</option>
+        <option>🚗 Magari & Pikipiki</option>
+        <option>🏠 Nyumba & Ardhi</option>
+        <option>🛠️ Huduma za Fundi</option>
+        <option>🍎 Chakula & Mazao</option>
+        <option>💼 Biashara & Ofisi</option>
+        <option>💇 Uzuri & Afya</option>
+        <option>📚 Elimu & Mafunzo</option>
+        <option>🎉 Matukio & Burudani</option>
+        <option>🐄 Mifugo & Kilimo</option>
+        <option>⚽ Michezo & Burudani</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Maelezo ya Bidhaa <span class="req">*</span></label>
+      <textarea id="desc" maxlength="500"
+        placeholder="Elezea bidhaa yako — hali yake, sababu ya kuuza..."
+        oninput="document.getElementById('charCount').textContent=this.value.length">
+      </textarea>
+      <div class="char-counter"><span id="charCount">0</span>/500</div>
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="form-section">
+    <div class="form-section-title">
+      <div class="step-num">2</div> Bei na Mahali
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Bei (TSh) <span class="req">*</span></label>
+        <div class="price-wrap">
+          <span class="currency">TSh</span>
+          <input type="number" id="price" placeholder="0" min="0"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mkoa <span class="req">*</span></label>
+        <select id="region">
+          <option value="">Chagua mkoa...</option>
+          <option>Dar es Salaam</option>
+          <option>Arusha</option>
+          <option>Mwanza</option>
+          <option>Dodoma</option>
+          <option>Mbeya</option>
+          <option>Morogoro</option>
+          <option>Tanga</option>
+          <option>Zanzibar</option>
+          <option>Kilimanjaro</option>
+          <option>Mara</option>
+          <option>Tabora</option>
+          <option>Kigoma</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Mtaa / Eneo Maalum</label>
+      <input type="text" id="area"
+        placeholder="Mfano: Kariakoo, Kinondoni, Mbezi Beach..."/>
+    </div>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="form-section">
+    <div class="form-section-title">
+      <div class="step-num">3</div> Picha za Bidhaa
+    </div>
+    <label class="upload-area" for="photos">
+      <input type="file" id="photos" accept="image/*" multiple/>
+      <div class="upload-icon">📸</div>
+      <div class="upload-text">Bonyeza hapa kupakia picha</div>
+      <div class="upload-hint">PNG, JPG hadi 5MB · Picha 4 za juu</div>
+    </label>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="form-section">
+    <div class="form-section-title">
+      <div class="step-num">4</div> Mawasiliano Yako
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Jina Lako <span class="req">*</span></label>
+        <input type="text" id="sellerName" placeholder="Jina lako kamili"/>
+      </div>
+      <div class="form-group">
+        <label>Namba ya Simu <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="+255 7XX XXX XXX"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Barua Pepe (si lazima)</label>
+      <input type="email" id="email" placeholder="mfano@gmail.com"/>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="submitListing()">
+    🚀 Chapisha Tangazo Sasa
+  </button>
+
+  <!-- Success box -->
+  <div class="success-box" id="successBox">
+    <div class="s-icon">🎉</div>
+    <h3>Tangazo Limewekwa!</h3>
+    <p>Bidhaa yako sasa inaonekana kwa wanunuzi Tanzania yote. Hongera!</p>
+    <div class="success-links">
+      <a href="listings.html" class="btn-primary">Ona Matangazo Yote</a>
+      <a href="post-listing.html" class="btn-outline">Weka Tangazo Jingine</a>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#0a1520;border-top:1px solid rgba(255,255,255,0.07);padding:0;margin-top:0;">
+  <div style="max-width:1100px;margin:0 auto;padding:48px 28px 28px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;">
+      <div>
+        <div style="font-size:22px;font-weight:900;margin-bottom:12px;">TRADE<span style="color:#00A651;">LINK</span></div>
+        <p style="font-size:13px;color:#8A9BB0;line-height:1.7;margin-bottom:16px;max-width:280px;">Jukwaa la biashara la Tanzania linaloounganisha wanunuzi na wauzaji nchini yote.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">👍</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">📸</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">🎵</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">VIUNGO</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">🏠 Nyumbani</a>
+          <a href="listings.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📋 Matangazo</a>
+          <a href="post-listing.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">➕ Weka Tangazo</a>
+          <a href="dashboard.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">👤 Dashibodi</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">MSAADA</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">ℹ️ Kuhusu Sisi</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📞 Wasiliana</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📋 Masharti</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">🔒 Faragha</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">MAWASILIANO</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:13px;color:#8A9BB0;">📧 info@tradelink.co.tz</span>
+          <span style="font-size:13px;color:#8A9BB0;">📱 +255 700 000 000</span>
+          <span style="font-size:13px;color:#8A9BB0;">📍 Dar es Salaam, TZ</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:12px;color:#8A9BB0;">© 2026 <span style="color:#00A651;">Tradelink Tanzania</span> · Haki zote zimehifadhiwa</p>
+      <div style="display:flex;gap:20px;">
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Masharti</a>
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Faragha</a>
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Wasiliana</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="utils.js"></script>
+<script>
+  // Guard — must be logged in to post a listing
+  window.addEventListener("DOMContentLoaded", function() {
+    let session = getSession();
+    if (!session) {
+      window.location.href = "login.html?next=post-listing.html";
+    }
+  });
+
+  function submitListing() {
+    let name   = document.getElementById("name").value.trim();
+    let cat    = document.getElementById("category").value;
+    let desc   = document.getElementById("desc").value.trim();
+    let price  = document.getElementById("price").value;
+    let region = document.getElementById("region").value;
+    let area   = document.getElementById("area").value.trim();
+    let seller = document.getElementById("sellerName").value.trim();
+    let phone  = document.getElementById("phone").value.trim();
+    let email  = document.getElementById("email").value.trim();
+
+    // Validate
+    if (!name)   return showAlert("alertBox","Tafadhali andika jina la bidhaa!","error");
+    if (!cat)    return showAlert("alertBox","Tafadhali chagua aina ya tangazo!","error");
+    if (!desc)   return showAlert("alertBox","Tafadhali elezea bidhaa yako!","error");
+    if (!price)  return showAlert("alertBox","Tafadhali weka bei!","error");
+    if (!region) return showAlert("alertBox","Tafadhali chagua mkoa!","error");
+    if (!seller) return showAlert("alertBox","Tafadhali andika jina lako!","error");
+    if (!phone)  return showAlert("alertBox","Tafadhali weka namba ya simu!","error");
+
+    hideAlert("alertBox");
+
+    // Build listing
+    let listing = {
+      id:       Date.now(),
+      name:     name,
+      category: cat,
+      desc:     desc,
+      price:    Number(price),
+      region:   region,
+      area:     area,
+      seller:   seller,
+      phone:    phone,
+      email:    email,
+      date:     new Date().toLocaleDateString("sw-TZ")
+    };
+
+    // Save
+    let all = getListings();
+    all.push(listing);
+    saveListings(all);
+
+    // Show success
+    document.getElementById("successBox").style.display = "block";
+    document.getElementById("successBox").scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+</body>
+</html>

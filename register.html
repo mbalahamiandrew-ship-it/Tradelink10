@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jiandikishe – Tradelink</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; }
+    .auth-wrap { width:100%; max-width:500px; }
+    .auth-box {
+      background:var(--card); border:1px solid var(--border);
+      border-radius:20px; padding:40px 36px;
+    }
+    .auth-logo { text-align:center; font-size:24px; font-weight:900; letter-spacing:1px; margin-bottom:6px; }
+    .auth-logo span { color:var(--green); }
+    .auth-tagline { text-align:center; color:var(--muted); font-size:13px; margin-bottom:28px; }
+    .auth-title { font-size:26px; font-weight:900; margin-bottom:4px; }
+    .auth-title span { color:var(--green); }
+    .auth-sub { color:var(--muted); font-size:14px; margin-bottom:24px; }
+
+    /* Steps indicator */
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .step-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800;
+      color: var(--muted);
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+    .step-dot.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+    .step-dot.done {
+      background: rgba(0,166,81,0.2);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .step-line {
+      width: 40px; height: 2px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.3s;
+    }
+    .step-line.done { background: var(--green); }
+    .step-label {
+      font-size: 11px; color: var(--muted);
+      text-align: center; margin-top: 4px;
+    }
+    .steps-wrap {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .steps-row { display: flex; align-items: center; gap: 0; }
+
+    /* Form pages */
+    .form-page { display: none; }
+    .form-page.active { display: block; }
+
+    /* Password */
+    .pass-wrap { position:relative; }
+    .pass-wrap input { padding-right:48px; }
+    .eye-btn {
+      position:absolute; right:14px; top:50%; transform:translateY(-50%);
+      background:none; border:none; cursor:pointer;
+      font-size:18px; color:var(--muted); padding:4px;
+      transition:color 0.2s; line-height:1;
+    }
+    .eye-btn:hover { color:var(--white); }
+
+    /* Strength */
+    .strength-bar { display:flex; gap:4px; margin-top:8px; }
+    .strength-seg {
+      flex:1; height:4px; border-radius:100px;
+      background:rgba(255,255,255,0.1); transition:background 0.3s;
+    }
+    .strength-label { font-size:12px; color:var(--muted); margin-top:5px; }
+
+    /* Requirements */
+    .pass-reqs {
+      background:rgba(255,255,255,0.04); border:1px solid var(--border);
+      border-radius:10px; padding:12px 14px; margin-top:10px; display:none;
+    }
+    .pass-reqs.show { display:block; }
+    .req-item {
+      display:flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted);
+      margin-bottom:5px; transition:color 0.2s;
+    }
+    .req-item:last-child { margin-bottom:0; }
+    .req-item.met { color:var(--green); }
+    .req-icon { font-size:13px; width:16px; text-align:center; }
+
+    /* OTP input */
+    .otp-wrap {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .otp-input {
+      width: 52px !important;
+      height: 58px;
+      text-align: center;
+      font-size: 22px !important;
+      font-weight: 800 !important;
+      padding: 0 !important;
+      border-radius: 12px !important;
+      letter-spacing: 0;
+    }
+    .otp-input:focus { border-color: var(--green); }
+
+    /* Phone verification box */
+    .phone-verify-box {
+      background: rgba(0,166,81,0.06);
+      border: 1px solid rgba(0,166,81,0.2);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .phone-icon { font-size: 42px; margin-bottom: 12px; }
+    .phone-verify-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .phone-verify-box p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .phone-num-display {
+      font-size: 16px; font-weight: 800;
+      color: var(--green); margin: 8px 0;
+    }
+
+    /* Resend timer */
+    .resend-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted);
+    }
+    .resend-btn {
+      background: none; border: none; color: var(--green);
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      font-family: 'Inter', sans-serif; display: none;
+    }
+
+    /* Submit / next buttons */
+    .submit-btn {
+      width:100%; padding:15px; background:var(--green); border:none;
+      border-radius:10px; color:white; font-size:16px; font-weight:800;
+      cursor:pointer; transition:background 0.2s; margin-top:6px;
+      font-family:'Inter',sans-serif;
+    }
+    .submit-btn:hover { background:var(--green2); }
+    .btn-back {
+      width:100%; padding:12px; background:transparent;
+      border:1.5px solid var(--border); border-radius:10px;
+      color:var(--muted); font-size:14px; font-weight:700;
+      cursor:pointer; transition:all 0.2s; margin-top:8px;
+      font-family:'Inter',sans-serif;
+    }
+    .btn-back:hover { border-color:var(--muted); color:var(--white); }
+
+    .auth-switch { text-align:center; margin-top:20px; font-size:14px; color:var(--muted); }
+    .auth-switch a { color:var(--green); font-weight:700; }
+
+    /* Success screen */
+    .success-screen {
+      text-align: center; padding: 20px 0;
+    }
+    .success-screen .s-icon { font-size: 60px; margin-bottom: 16px; }
+    .success-screen h3 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+    .success-screen h3 span { color: var(--green); }
+    .success-screen p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    @media(max-width:480px){
+      .auth-box{padding:28px 18px;}
+      .otp-input { width:44px !important; height:50px; font-size:18px !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-box">
+
+    <div class="auth-logo">TRADE<span>LINK</span></div>
+    <div class="auth-tagline">Biashara Yako. Mahali Pako.</div>
+
+    <!-- Steps indicator -->
+    <div style="margin-bottom:28px;">
+      <div class="steps-row" style="display:flex;align-items:center;justify-content:center;gap:0;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div class="step-dot active" id="sdot1">1</div>
+          <div class="step-label">Taarifa</div>
+        </div>
+        <div class="step-line" id="sline1" style="margin-bottom:18px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div class="step-dot" id="sdot2">2</div>
+          <div class="step-label">Nenosiri</div>
+        </div>
+        <div class="step-line" id="sline2" style="margin-bottom:18px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div class="step-dot" id="sdot3">3</div>
+          <div class="step-label">Thibitisha</div>
+        </div>
+        <div class="step-line" id="sline3" style="margin-bottom:18px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <div class="step-dot" id="sdot4">✓</div>
+          <div class="step-label">Imekamilika</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <!-- ── PAGE 1: Personal Info ── -->
+    <div class="form-page active" id="page1">
+      <h2 class="auth-title">Taarifa <span>Zako</span></h2>
+      <p class="auth-sub">Hatua 1 ya 3 — Maelezo ya msingi</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jina la Kwanza <span class="req">*</span></label>
+          <input type="text" id="firstName" placeholder="Juma" autocomplete="given-name"/>
+        </div>
+        <div class="form-group">
+          <label>Jina la Mwisho <span class="req">*</span></label>
+          <input type="text" id="lastName" placeholder="Mwamba" autocomplete="family-name"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Barua Pepe <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="juma@gmail.com" autocomplete="email"/>
+      </div>
+
+      <div class="form-group">
+        <label>Namba ya Simu <span class="req">*</span></label>
+        <input type="tel" id="phone" placeholder="+255 7XX XXX XXX" autocomplete="tel"/>
+        <div style="font-size:12px;color:var(--muted);margin-top:5px;">
+          📱 Nambari hii itatumika kuthibitisha akaunti yako
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mkoa Wako <span class="req">*</span></label>
+        <select id="region">
+          <option value="">Chagua mkoa wako...</option>
+          <optgroup label="── Kanda ya Pwani ──">
+            <option>Dar es Salaam</option>
+            <option>Pwani (Coast)</option>
+            <option>Tanga</option>
+            <option>Lindi</option>
+            <option>Mtwara</option>
+          </optgroup>
+          <optgroup label="── Kanda ya Kaskazini ──">
+            <option>Arusha</option>
+            <option>Kilimanjaro</option>
+            <option>Manyara</option>
+            <option>Morogoro</option>
+          </optgroup>
+          <optgroup label="── Kanda ya Ziwa ──">
+            <option>Mwanza</option>
+            <option>Mara</option>
+            <option>Kagera</option>
+            <option>Geita</option>
+            <option>Simiyu</option>
+            <option>Shinyanga</option>
+          </optgroup>
+          <optgroup label="── Kanda ya Kati ──">
+            <option>Dodoma (Makao Makuu)</option>
+            <option>Singida</option>
+            <option>Tabora</option>
+          </optgroup>
+          <optgroup label="── Kanda ya Kusini ──">
+            <option>Mbeya</option>
+            <option>Songwe</option>
+            <option>Iringa</option>
+            <option>Njombe</option>
+            <option>Rukwa</option>
+            <option>Katavi</option>
+          </optgroup>
+          <optgroup label="── Kanda ya Magharibi ──">
+            <option>Kigoma</option>
+          </optgroup>
+          <optgroup label="── Visiwani ──">
+            <option>Zanzibar Mjini Magharibi</option>
+            <option>Zanzibar Kaskazini</option>
+            <option>Zanzibar Kusini</option>
+            <option>Pemba Kaskazini</option>
+            <option>Pemba Kusini</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="goToPage2()">Endelea →</button>
+
+      <div class="auth-switch">
+        Una akaunti tayari? <a href="login.html">Ingia hapa</a>
+      </div>
+    </div>
+
+    <!-- ── PAGE 2: Password ── -->
+    <div class="form-page" id="page2">
+      <h2 class="auth-title">Unda <span>Nenosiri</span></h2>
+      <p class="auth-sub">Hatua 2 ya 3 — Usalama wa akaunti yako</p>
+
+      <div class="form-group">
+        <label>Nenosiri <span class="req">*</span></label>
+        <div class="pass-wrap">
+          <input type="password" id="password" placeholder="Nenosiri lako"
+            oninput="checkStrength(this.value)"
+            onfocus="document.getElementById('passReqs').classList.add('show')"
+            autocomplete="new-password"/>
+          <button type="button" class="eye-btn" onclick="toggleEye('password','eye1')" id="eye1">👁️</button>
+        </div>
+        <div class="strength-bar" id="strengthBar">
+          <div class="strength-seg" id="seg1"></div>
+          <div class="strength-seg" id="seg2"></div>
+          <div class="strength-seg" id="seg3"></div>
+          <div class="strength-seg" id="seg4"></div>
+        </div>
+        <div class="strength-label">
+          <span id="strengthText">Nguvu ya nenosiri</span>
+        </div>
+        <div class="pass-reqs" id="passReqs">
+          <div class="req-item" id="req-len"><span class="req-icon">○</span> Angalau herufi 8</div>
+          <div class="req-item" id="req-upper"><span class="req-icon">○</span> Herufi kubwa (A-Z)</div>
+          <div class="req-item" id="req-lower"><span class="req-icon">○</span> Herufi ndogo (a-z)</div>
+          <div class="req-item" id="req-num"><span class="req-icon">○</span> Nambari (0-9)</div>
+          <div class="req-item" id="req-special"><span class="req-icon">○</span> Herufi maalum (!@#$%)</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Thibitisha Nenosiri <span class="req">*</span></label>
+        <div class="pass-wrap">
+          <input type="password" id="confirm" placeholder="Rudia nenosiri"
+            oninput="checkMatch()" autocomplete="new-password"/>
+          <button type="button" class="eye-btn" onclick="toggleEye('confirm','eye2')" id="eye2">👁️</button>
+        </div>
+        <div id="matchMsg" style="font-size:12px;margin-top:5px;"></div>
+      </div>
+
+      <!-- Terms checkbox -->
+      <div class="form-group" style="margin-bottom:20px;">
+        <div style="display:flex;align-items:flex-start;gap:12px;
+          background:rgba(255,255,255,0.03);border:1px solid var(--border);
+          border-radius:10px;padding:14px;">
+          <input type="checkbox" id="terms" style="
+            width:18px;height:18px;min-width:18px;
+            margin-top:1px;cursor:pointer;accent-color:var(--green);"/>
+          <label for="terms" style="font-size:13px;color:var(--muted);cursor:pointer;line-height:1.6;margin:0;">
+            Nimesoma na nakubaliana na
+            <a href="terms.html" target="_blank" style="color:var(--green);font-weight:700;">Masharti na Vigezo</a>
+            na
+            <a href="terms.html" target="_blank" style="color:var(--green);font-weight:700;">Sera ya Faragha</a>
+            ya Tradelink Tanzania.
+          </label>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="goToPage3()">Endelea — Thibitisha Simu →</button>
+      <button class="btn-back" onclick="goBack(1)">← Rudi Nyuma</button>
+    </div>
+
+    <!-- ── PAGE 3: Phone OTP ── -->
+    <div class="form-page" id="page3">
+      <div class="phone-verify-box">
+        <div class="phone-icon">📱</div>
+        <h3>Thibitisha Nambari Yako</h3>
+        <p>Tumekutumia nambari ya uthibitisho ya tarakimu 6 kwenye:</p>
+        <div class="phone-num-display" id="phoneDisplay"></div>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">
+          (Katika toleo hili la majaribio, nambari yako ya OTP itaonekana hapa chini)
+        </p>
+      </div>
+
+      <!-- OTP display for demo -->
+      <div id="otpDemoBox" style="
+        background:rgba(26,127,212,0.1);
+        border:1px solid rgba(26,127,212,0.3);
+        border-radius:10px; padding:14px;
+        text-align:center; margin-bottom:20px;">
+        <div style="font-size:12px;color:#8A9BB0;margin-bottom:6px;">
+          🔑 Nambari yako ya OTP (Demo Mode):
+        </div>
+        <div id="otpShowCode" style="
+          font-size:28px; font-weight:900;
+          color:#1A7FD4; letter-spacing:8px;">------</div>
+        <div style="font-size:11px;color:#8A9BB0;margin-top:6px;">
+          Wakati wa kweli: OTP itatumwa kwa SMS kupitia AfricasTalking API
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:14px;color:var(--muted);margin-bottom:4px;">
+        Weka nambari ya tarakimu 6:
+      </p>
+
+      <!-- OTP inputs -->
+      <div class="otp-wrap">
+        <input class="otp-input" type="text" maxlength="1" id="o1" oninput="otpMove(this,'o2')" onkeydown="otpBack(event,this,'')"/>
+        <input class="otp-input" type="text" maxlength="1" id="o2" oninput="otpMove(this,'o3')" onkeydown="otpBack(event,this,'o1')"/>
+        <input class="otp-input" type="text" maxlength="1" id="o3" oninput="otpMove(this,'o4')" onkeydown="otpBack(event,this,'o2')"/>
+        <input class="otp-input" type="text" maxlength="1" id="o4" oninput="otpMove(this,'o5')" onkeydown="otpBack(event,this,'o3')"/>
+        <input class="otp-input" type="text" maxlength="1" id="o5" oninput="otpMove(this,'o6')" onkeydown="otpBack(event,this,'o4')"/>
+        <input class="otp-input" type="text" maxlength="1" id="o6" oninput="otpMove(this,'')"  onkeydown="otpBack(event,this,'o5')"/>
+      </div>
+
+      <div class="resend-row">
+        <span id="timerText">Tuma tena baada ya <strong id="timerCount">60</strong>s</span>
+        <button class="resend-btn" id="resendBtn" onclick="resendOTP()">Tuma Tena</button>
+      </div>
+
+      <button class="submit-btn" onclick="verifyOTP()" style="margin-top:20px;">
+        ✓ Thibitisha na Maliza
+      </button>
+      <button class="btn-back" onclick="goBack(2)">← Rudi Nyuma</button>
+    </div>
+
+    <!-- ── PAGE 4: Success ── -->
+    <div class="form-page" id="page4">
+      <div class="success-screen">
+        <div class="s-icon">🎉</div>
+        <h3>Hongera, <span id="successName"></span>!</h3>
+        <p style="margin-bottom:20px;">
+          Akaunti yako imefunguliwa na nambari yako ya simu imethibitishwa.
+          Sasa unaweza kuuza na kununua kwenye Tradelink Tanzania!
+        </p>
+        <a href="login.html" class="submit-btn" style="
+          display:block;text-align:center;text-decoration:none;
+          padding:15px;border-radius:10px;font-weight:800;">
+          Ingia Sasa →
+        </a>
+        <a href="index.html" style="
+          display:block;text-align:center;margin-top:12px;
+          font-size:14px;color:var(--muted);">
+          Rudi Nyumbani
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="utils.js"></script>
+<script>
+
+  let generatedOTP = "";
+  let timerInterval = null;
+
+  // ── EYE TOGGLE ──
+  function toggleEye(inputId, btnId) {
+    let input = document.getElementById(inputId);
+    let btn   = document.getElementById(btnId);
+    if (input.type === "password") {
+      input.type = "text";
+      btn.textContent = "🙈";
+    } else {
+      input.type = "password";
+      btn.textContent = "👁️";
+    }
+  }
+
+  // ── PASSWORD STRENGTH ──
+  function checkStrength(pass) {
+    document.getElementById("passReqs").classList.add("show");
+    let checks = {
+      len:     pass.length >= 8,
+      upper:   /[A-Z]/.test(pass),
+      lower:   /[a-z]/.test(pass),
+      num:     /[0-9]/.test(pass),
+      special: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pass)
+    };
+    updateReq("req-len",     checks.len);
+    updateReq("req-upper",   checks.upper);
+    updateReq("req-lower",   checks.lower);
+    updateReq("req-num",     checks.num);
+    updateReq("req-special", checks.special);
+
+    let score  = Object.values(checks).filter(Boolean).length;
+    let colors = ["","#ff4444","#ff8800","#ffcc00","#00A651"];
+    let labels = ["","Dhaifu Sana","Dhaifu","Wastani","Nguvu"];
+    ["seg1","seg2","seg3","seg4"].forEach(function(id, i) {
+      document.getElementById(id).style.background =
+        i < score ? (colors[score] || "#00A651") : "rgba(255,255,255,0.1)";
+    });
+    let st = document.getElementById("strengthText");
+    st.textContent  = pass.length > 0 ? (labels[score] || "Nguvu Sana ✓") : "Nguvu ya nenosiri";
+    st.style.color  = pass.length > 0 ? (colors[score] || "#00A651") : "var(--muted)";
+    checkMatch();
+  }
+
+  function updateReq(id, met) {
+    let el = document.getElementById(id);
+    el.classList.toggle("met", met);
+    el.querySelector(".req-icon").textContent = met ? "✓" : "○";
+  }
+
+  function checkMatch() {
+    let pass    = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+    let msg     = document.getElementById("matchMsg");
+    if (!confirm) { msg.textContent = ""; return; }
+    if (pass === confirm) {
+      msg.style.color   = "var(--green)";
+      msg.textContent   = "✓ Manenosiri yanafanana";
+    } else {
+      msg.style.color   = "#ff6b6b";
+      msg.textContent   = "✗ Manenosiri hayafanani";
+    }
+  }
+
+  // ── OTP HELPERS ──
+  function otpMove(current, nextId) {
+    current.value = current.value.replace(/[^0-9]/g, "");
+    if (current.value && nextId) {
+      document.getElementById(nextId).focus();
+    }
+  }
+  function otpBack(e, current, prevId) {
+    if (e.key === "Backspace" && !current.value && prevId) {
+      document.getElementById(prevId).focus();
+    }
+  }
+  function getOTPValue() {
+    return ["o1","o2","o3","o4","o5","o6"]
+      .map(id => document.getElementById(id).value).join("");
+  }
+  function clearOTP() {
+    ["o1","o2","o3","o4","o5","o6"].forEach(id => {
+      document.getElementById(id).value = "";
+    });
+    document.getElementById("o1").focus();
+  }
+
+  // ── GENERATE OTP ──
+  function generateOTP() {
+    generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+    document.getElementById("otpShowCode").textContent = generatedOTP;
+    console.log("OTP:", generatedOTP); // Also in console for testing
+  }
+
+  // ── RESEND TIMER ──
+  function startTimer(seconds) {
+    clearInterval(timerInterval);
+    let remaining = seconds;
+    document.getElementById("timerText").style.display = "inline";
+    document.getElementById("resendBtn").style.display = "none";
+
+    timerInterval = setInterval(function() {
+      remaining--;
+      document.getElementById("timerCount").textContent = remaining;
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById("timerText").style.display = "none";
+        document.getElementById("resendBtn").style.display = "inline";
+      }
+    }, 1000);
+  }
+
+  function resendOTP() {
+    generateOTP();
+    clearOTP();
+    startTimer(60);
+    showAlert("alertBox","✓ OTP mpya imetumwa!","success");
+  }
+
+  // ── STEP NAVIGATION ──
+  function setStep(n) {
+    for (let i = 1; i <= 4; i++) {
+      let dot = document.getElementById("sdot"+i);
+      if (i < n)       { dot.className = "step-dot done"; dot.textContent = "✓"; }
+      else if (i === n){ dot.className = "step-dot active"; dot.textContent = i < 4 ? i : "✓"; }
+      else             { dot.className = "step-dot"; dot.textContent = i < 4 ? i : "✓"; }
+    }
+    for (let i = 1; i <= 3; i++) {
+      let line = document.getElementById("sline"+i);
+      if (line) line.className = "step-line" + (i < n ? " done" : "");
+    }
+  }
+
+  function showPage(n) {
+    document.querySelectorAll(".form-page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page"+n).classList.add("active");
+    setStep(n);
+    hideAlert("alertBox");
+    window.scrollTo(0, 0);
+  }
+
+  function goBack(n) { showPage(n); }
+
+  // ── PAGE 1 → 2 ──
+  function goToPage2() {
+    let first  = document.getElementById("firstName").value.trim();
+    let last   = document.getElementById("lastName").value.trim();
+    let email  = document.getElementById("email").value.trim().toLowerCase();
+    let phone  = document.getElementById("phone").value.trim();
+    let region = document.getElementById("region").value;
+
+    if (!first)  return showAlert("alertBox","Tafadhali weka jina la kwanza!","error");
+    if (!last)   return showAlert("alertBox","Tafadhali weka jina la mwisho!","error");
+    if (!email)  return showAlert("alertBox","Tafadhali weka barua pepe!","error");
+    if (!phone)  return showAlert("alertBox","Tafadhali weka namba ya simu!","error");
+    if (!region) return showAlert("alertBox","Tafadhali chagua mkoa wako!","error");
+
+    // Check email not already used
+    let users  = getUsers();
+    let exists = users.find(u => u.email === email);
+    if (exists) return showAlert("alertBox","Barua pepe hii tayari imesajiliwa!","error");
+
+    showPage(2);
+  }
+
+  // ── PAGE 2 → 3 ──
+  function goToPage3() {
+    let pass    = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    if (!pass) return showAlert("alertBox","Tafadhali weka nenosiri!","error");
+    if (pass.length < 8)
+      return showAlert("alertBox","Nenosiri lazima liwe na herufi 8 au zaidi!","error");
+    if (!/[A-Z]/.test(pass))
+      return showAlert("alertBox","Nenosiri lazima liwe na herufi kubwa (A-Z)!","error");
+    if (!/[a-z]/.test(pass))
+      return showAlert("alertBox","Nenosiri lazima liwe na herufi ndogo (a-z)!","error");
+    if (!/[0-9]/.test(pass))
+      return showAlert("alertBox","Nenosiri lazima liwe na nambari!","error");
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pass))
+      return showAlert("alertBox","Nenosiri lazima liwe na herufi maalum (!@#$%)!","error");
+    if (pass !== confirm)
+      return showAlert("alertBox","Manenosiri hayafanani!","error");
+    if (!document.getElementById("terms").checked)
+      return showAlert("alertBox","Tafadhali kubali Masharti na Vigezo kwanza!","error");
+
+    // Show phone number on OTP page
+    let phone = document.getElementById("phone").value.trim();
+    document.getElementById("phoneDisplay").textContent = phone;
+
+    // Generate & show OTP
+    generateOTP();
+    startTimer(60);
+    showPage(3);
+  }
+
+  // ── VERIFY OTP & SAVE USER ──
+  function verifyOTP() {
+    let entered = getOTPValue();
+
+    if (entered.length < 6)
+      return showAlert("alertBox","Tafadhali weka nambari yote 6!","error");
+
+    if (entered !== generatedOTP)
+      return showAlert("alertBox","Nambari si sahihi — jaribu tena!","error");
+
+    // All good — save user
+    let first   = document.getElementById("firstName").value.trim();
+    let last    = document.getElementById("lastName").value.trim();
+    let phone   = document.getElementById("phone").value.trim();
+    let email   = document.getElementById("email").value.trim().toLowerCase();
+    let region  = document.getElementById("region").value;
+    let pass    = document.getElementById("password").value;
+
+    let user = {
+      id:            Date.now(),
+      firstName:     first,
+      lastName:      last,
+      phone:         phone,
+      email:         email,
+      region:        region,
+      password:      pass,
+      phoneVerified: true,
+      joinDate:      new Date().toLocaleDateString("sw-TZ")
+    };
+
+    let users = getUsers();
+    users.push(user);
+    saveUsers(users);
+
+    clearInterval(timerInterval);
+
+    // Show success
+    document.getElementById("successName").textContent = first;
+    showPage(4);
+  }
+
+</script>
+</body>
+</html>

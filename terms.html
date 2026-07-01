@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Masharti na Vigezo – Tradelink</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 28px 80px;
+    }
+    .page-hero {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-hero h1 { font-size: clamp(26px,5vw,38px); font-weight: 900; margin-bottom: 10px; }
+    .page-hero h1 span { color: var(--green); }
+    .page-hero p { color: var(--muted); font-size: 14px; }
+    .last-updated {
+      display: inline-block;
+      background: rgba(0,166,81,0.1);
+      border: 1px solid rgba(0,166,81,0.25);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-top: 10px;
+    }
+
+    /* Tab navigation */
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 9px 20px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Content sections */
+    .doc-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 16px;
+    }
+    .doc-section h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .doc-section p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .doc-section p:last-child { margin-bottom: 0; }
+    .doc-section ul {
+      margin: 10px 0 12px 20px;
+    }
+    .doc-section ul li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+    .doc-section strong { color: var(--white); }
+
+    /* Contact cards */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .contact-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .contact-icon { font-size: 28px; margin-bottom: 8px; }
+    .contact-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .contact-value { font-size: 14px; font-weight: 700; color: var(--white); }
+    .contact-value a { color: var(--green); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .page-wrap { padding: 28px 14px 60px; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;">
+    <a href="index.html" class="logo">TRADE<span>LINK</span></a>
+    <div class="nav-btns" id="navBtns" style="flex-shrink:0;"></div>
+  </div>
+  <div class="nav-search" style="width:100%;">
+    <input type="text" id="navSearchInput" placeholder="Tafuta bidhaa, huduma..."
+      onkeyup="if(event.key==='Enter'){window.location.href='listings.html?q='+encodeURIComponent(this.value)}"/>
+    <button onclick="window.location.href='listings.html?q='+encodeURIComponent(document.getElementById('navSearchInput').value||'')">🔍</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <a href="index.html" class="back-link">← Rudi Nyumbani</a>
+
+  <div class="page-hero">
+    <h1>Masharti, Sera & <span>Mawasiliano</span></h1>
+    <p>Taarifa muhimu kuhusu matumizi ya Tradelink Tanzania</p>
+    <span class="last-updated">Imesasishwa: Januari 2026</span>
+  </div>
+
+  <!-- Tab navigation -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('terms')">📋 Masharti na Vigezo</button>
+    <button class="tab-btn" onclick="showTab('privacy')">🔒 Sera ya Faragha</button>
+    <button class="tab-btn" onclick="showTab('about')">ℹ️ Kuhusu Sisi</button>
+    <button class="tab-btn" onclick="showTab('contact')">📞 Wasiliana Nasi</button>
+  </div>
+
+  <!-- TERMS & CONDITIONS -->
+  <div class="tab-content active" id="tab-terms">
+
+    <div class="doc-section">
+      <h2>📋 1. Utangulizi</h2>
+      <p>Karibu Tradelink Tanzania — jukwaa la biashara linalounganisha wanunuzi na wauzaji nchini Tanzania yote. Kwa kutumia huduma zetu, unakubali masharti yote yaliyoandikwa hapa chini.</p>
+      <p>Masharti haya yanafunika matumizi ya tovuti ya <strong>tradelink.co.tz</strong>, programu zetu, na huduma zote zinazohusiana.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>👤 2. Usajili wa Akaunti</h2>
+      <p>Ili kutumia huduma kamili za Tradelink, unahitaji kuunda akaunti. Unakubali:</p>
+      <ul>
+        <li>Kutoa taarifa sahihi na za kweli wakati wa usajili</li>
+        <li>Kulinda nenosiri lako na kutokushiriki na mtu mwingine</li>
+        <li>Kuwa na umri wa miaka 18 au zaidi</li>
+        <li>Kutoa nambari ya simu halisi ya Tanzania</li>
+        <li>Kuwa na akaunti moja tu kwa mtu mmoja</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <h2>📦 3. Matangazo na Bidhaa</h2>
+      <p>Wauzaji wote wanakubali:</p>
+      <ul>
+        <li>Kutoa maelezo ya kweli kuhusu bidhaa zao</li>
+        <li>Kutoweka bidhaa zinazopigwa marufuku kisheria Tanzania</li>
+        <li>Kutoweka bidhaa za udanganyifu au bandia</li>
+        <li>Kuwajibika kwa biashara zote wanazofanya kupitia jukwaa hili</li>
+        <li>Kutoweka bei ya udanganyifu</li>
+      </ul>
+      <p><strong>Tradelink inajibika haki ya kuondoa tangazo lolote</strong> linalokiuka masharti haya bila notisi.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>💰 4. Malipo na Ada</h2>
+      <p>Tradelink inafanya kazi kwa mfumo wa matangazo (ads). Usajili wa msingi ni <strong>bure kabisa</strong>. Huduma za ziada kama matangazo ya kulipwa (promoted listings) zitakuwa na ada itakayotangazwa kwa muda wake.</p>
+      <p>Malipo yote yanafanywa kupitia simu za mkononi (M-Pesa, Tigopesa, Airtel Money) au njia nyingine halali za Tanzania.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>🚫 5. Tabia Zinazopigwa Marufuku</h2>
+      <p>Haifai kwa mtumiaji yeyote:</p>
+      <ul>
+        <li>Kutuma spam au matangazo yasiyoulizwa</li>
+        <li>Kudanganya watumiaji wengine</li>
+        <li>Kutumia jukwaa hili kwa udanganyifu wa fedha</li>
+        <li>Kuingilia mifumo ya tovuti (hacking)</li>
+        <li>Kupora taarifa za watumiaji wengine</li>
+        <li>Kutumia akaunti nyingi kwa nia mbaya</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <h2>⚖️ 6. Mipaka ya Wajibu</h2>
+      <p>Tradelink ni <strong>jukwaa la kuunganisha</strong> tu — sisi hatuwajibiki kwa:</p>
+      <ul>
+        <li>Ubora wa bidhaa zinazouzwa na wauzaji</li>
+        <li>Mizozo kati ya wanunuzi na wauzaji</li>
+        <li>Hasara inayotokana na biashara kati ya watumiaji</li>
+        <li>Taarifa zisizo sahihi zilizotolewa na wauzaji</li>
+      </ul>
+      <p>Tunapendekeza watumiaji wote kufanya ukaguzi wa kina kabla ya kufanya malipo yoyote.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>🔄 7. Mabadiliko ya Masharti</h2>
+      <p>Tradelink inaweza kubadilisha masharti haya wakati wowote. Mabadiliko yatatangazwa kwenye tovuti na watumiaji wataarifiwa kwa barua pepe. Kuendelea kutumia huduma zetu baada ya mabadiliko kunamaanisha unakubali masharti mapya.</p>
+    </div>
+
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="tab-content" id="tab-privacy">
+
+    <div class="doc-section">
+      <h2>🔒 1. Taarifa Tunazokusanya</h2>
+      <p>Tunakusanya taarifa zifuatazo unapojisajili:</p>
+      <ul>
+        <li>Jina lako kamili</li>
+        <li>Anwani ya barua pepe</li>
+        <li>Nambari ya simu</li>
+        <li>Mkoa wako</li>
+        <li>Taarifa za matangazo unayoweka</li>
+      </ul>
+      <p>Pia tunakusanya taarifa za kiufundi kama aina ya kifaa, kivinjari, na muda wa matumizi.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>🎯 2. Jinsi Tunavyotumia Taarifa Zako</h2>
+      <p>Taarifa zako zinatumika:</p>
+      <ul>
+        <li>Kukuwezesha kutumia huduma za Tradelink</li>
+        <li>Kukutumia taarifa muhimu kuhusu akaunti yako</li>
+        <li>Kuboresha uzoefu wako kwenye jukwaa</li>
+        <li>Kupiga vita udanganyifu na utumiaji mbaya</li>
+        <li>Kukuonyesha matangazo yanayofaa</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <h2>🤝 3. Kushiriki Taarifa</h2>
+      <p>Tradelink <strong>haishirikishi wala haiuzi</strong> taarifa zako za kibinafsi kwa watu wengine bila idhini yako, isipokuwa:</p>
+      <ul>
+        <li>Inapolazimika kisheria (amri ya mahakama)</li>
+        <li>Kulinda usalama wa watumiaji wengine</li>
+        <li>Kwa watoa huduma wetu wanaohusika moja kwa moja (hosting, payments)</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <h2>🍪 4. Cookies na Tracking</h2>
+      <p>Tunatumia cookies kusaidia uzoefu wako — kukukumbuka baada ya kuingia, kuhifadhi mipangilio yako, na kuboresha utendaji wa tovuti. Unaweza kuzima cookies kwenye mipangilio ya kivinjari chako, ingawa hii inaweza kuathiri utendaji.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>🗑️ 5. Kufuta Akaunti</h2>
+      <p>Una haki ya kufuta akaunti yako wakati wowote. Wasiliana nasi kupitia <strong>privacy@tradelink.co.tz</strong> na tutafuta taarifa zako zote ndani ya siku 30.</p>
+    </div>
+
+  </div>
+
+  <!-- ABOUT US -->
+  <div class="tab-content" id="tab-about">
+
+    <div class="doc-section">
+      <h2>🌍 Kuhusu Tradelink Tanzania</h2>
+      <p>Tradelink ni jukwaa la biashara la kidijitali lililoanzishwa Tanzania kwa ajili ya Watanzania. Lengo letu ni kurahisisha biashara kati ya wanunuzi na wauzaji nchini Tanzania yote — kutoka Dar es Salaam hadi Kigoma, Arusha hadi Mtwara.</p>
+      <p>Tunaaminika katika nguvu ya biashara ya ndani na uwezo wa teknolojia kubadilisha maisha ya Watanzania wote.</p>
+    </div>
+
+    <div class="doc-section">
+      <h2>🎯 Dhamira Yetu</h2>
+      <p><strong>"Kuwezesha kila Mtanzania kufanya biashara kwa urahisi, usalama, na faida."</strong></p>
+      <p>Tunataka kuunda soko la kidijitali ambalo:</p>
+      <ul>
+        <li>Linapatikana kwa kila mtu — hata kwenye mtandao wa polepole</li>
+        <li>Linafanya kazi kwa Kiswahili na Kiingereza</li>
+        <li>Linaunga mkono malipo ya simu za mkononi za Tanzania</li>
+        <li>Linaweza kutumiwa vizuri kwenye simu ndogo</li>
+        <li>Linawawezesha wauzaji wadogo kupata wateja wengi</li>
+      </ul>
+    </div>
+
+    <div class="doc-section">
+      <h2>📊 Tradelink kwa Nambari</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:8px;">
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--green);">25+</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Mikoa inayohudumia</div>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--green);">12</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Aina za bidhaa</div>
+        </div>
+        <div style="background:var(--navy);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center;">
+          <div style="font-size:28px;font-weight:900;color:var(--green);">100%</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">Made in Tanzania</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <h2>💚 Thamani Zetu</h2>
+      <ul>
+        <li><strong>Uaminifu</strong> — Tunaaminika katika uwazi na ukweli</li>
+        <li><strong>Usalama</strong> — Tunalinda taarifa za watumiaji wetu</li>
+        <li><strong>Ubunifu</strong> — Tunaendelea kuboresha jukwaa letu</li>
+        <li><strong>Jamii</strong> — Tunaunga mkono biashara za ndani</li>
+        <li><strong>Urahisi</strong> — Teknolojia rahisi kwa kila mtu</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- CONTACT US -->
+  <div class="tab-content" id="tab-contact">
+
+    <div class="doc-section">
+      <h2>📞 Wasiliana Nasi</h2>
+      <p>Tuko hapa kukusaidia! Wasiliana nasi kwa njia yoyote kati ya hizi:</p>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <div class="contact-label">Barua Pepe</div>
+          <div class="contact-value">
+            <a href="mailto:info@tradelink.co.tz">info@tradelink.co.tz</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📱</div>
+          <div class="contact-label">Simu / WhatsApp</div>
+          <div class="contact-value">
+            <a href="tel:+255700000000">+255 700 000 000</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">💬</div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">
+            <a href="https://wa.me/255700000000" target="_blank">Andika Sasa</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Ofisi</div>
+          <div class="contact-value">Dar es Salaam, Tanzania</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-label">Masaa ya Kazi</div>
+          <div class="contact-value">Jumatatu–Ijumaa 8am–6pm</div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon">🔒</div>
+          <div class="contact-label">Faragha</div>
+          <div class="contact-value">
+            <a href="mailto:privacy@tradelink.co.tz">privacy@tradelink.co.tz</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-section">
+      <h2>💬 Tuma Ujumbe</h2>
+      <div class="form-group">
+        <label>Jina Lako</label>
+        <input type="text" id="cName" placeholder="Jina lako kamili"/>
+      </div>
+      <div class="form-group">
+        <label>Barua Pepe au Simu</label>
+        <input type="text" id="cContact" placeholder="email@mfano.com au +255..."/>
+      </div>
+      <div class="form-group">
+        <label>Mada</label>
+        <select id="cSubject">
+          <option value="">Chagua mada...</option>
+          <option>Tatizo la Akaunti</option>
+          <option>Tangazo Baya / Ulaghai</option>
+          <option>Matatizo ya Kiufundi</option>
+          <option>Ushauri / Maoni</option>
+          <option>Ushirikiano wa Biashara</option>
+          <option>Mengine</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ujumbe Wako</label>
+        <textarea id="cMessage" placeholder="Elezea tatizo au swali lako hapa..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;padding:14px;font-size:15px;"
+        onclick="sendMessage()">
+        📨 Tuma Ujumbe
+      </button>
+      <div id="msgAlert" class="alert" style="margin-top:14px;"></div>
+    </div>
+
+    <div class="doc-section">
+      <h2>🌐 Tufuate Mitandaoni</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+        <a href="#" style="
+          background:rgba(255,255,255,0.05);border:1px solid var(--border);
+          border-radius:10px;padding:12px 20px;font-size:13px;
+          font-weight:700;color:var(--white);text-decoration:none;
+          display:flex;align-items:center;gap:8px;transition:all 0.2s;">
+          👍 Facebook
+        </a>
+        <a href="#" style="
+          background:rgba(255,255,255,0.05);border:1px solid var(--border);
+          border-radius:10px;padding:12px 20px;font-size:13px;
+          font-weight:700;color:var(--white);text-decoration:none;
+          display:flex;align-items:center;gap:8px;transition:all 0.2s;">
+          📸 Instagram
+        </a>
+        <a href="#" style="
+          background:rgba(255,255,255,0.05);border:1px solid var(--border);
+          border-radius:10px;padding:12px 20px;font-size:13px;
+          font-weight:700;color:var(--white);text-decoration:none;
+          display:flex;align-items:center;gap:8px;transition:all 0.2s;">
+          🎵 TikTok
+        </a>
+        <a href="#" style="
+          background:rgba(255,255,255,0.05);border:1px solid var(--border);
+          border-radius:10px;padding:12px 20px;font-size:13px;
+          font-weight:700;color:var(--white);text-decoration:none;
+          display:flex;align-items:center;gap:8px;transition:all 0.2s;">
+          💬 WhatsApp Channel
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ENHANCED FOOTER -->
+<footer style="background:#0a1520;border-top:1px solid var(--border);padding:0;margin-top:0;">
+  <div style="max-width:1100px;margin:0 auto;padding:48px 28px 28px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;">
+
+      <!-- Brand -->
+      <div>
+        <div style="font-size:22px;font-weight:900;margin-bottom:12px;">
+          TRADE<span style="color:var(--green);">LINK</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;max-width:280px;">
+          Jukwaa la biashara la Tanzania linaloounganisha wanunuzi na wauzaji nchini yote. Biashara Yako. Mahali Pako.
+        </p>
+        <div style="display:flex;gap:8px;">
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">👍</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">📸</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">🎵</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">💬</a>
+        </div>
+      </div>
+
+      <!-- Viungo -->
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:var(--white);margin-bottom:14px;letter-spacing:0.5px;">VIUNGO VYA HARAKA</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html" style="font-size:13px;color:var(--muted);text-decoration:none;">🏠 Nyumbani</a>
+          <a href="listings.html" style="font-size:13px;color:var(--muted);text-decoration:none;">📋 Matangazo</a>
+          <a href="post-listing.html" style="font-size:13px;color:var(--muted);text-decoration:none;">➕ Weka Tangazo</a>
+          <a href="register.html" style="font-size:13px;color:var(--muted);text-decoration:none;">👤 Jiandikishe</a>
+          <a href="login.html" style="font-size:13px;color:var(--muted);text-decoration:none;">🔑 Ingia</a>
+        </div>
+      </div>
+
+      <!-- Msaada -->
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:var(--white);margin-bottom:14px;letter-spacing:0.5px;">MSAADA</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="terms.html#tab-about" style="font-size:13px;color:var(--muted);text-decoration:none;">ℹ️ Kuhusu Sisi</a>
+          <a href="terms.html#tab-contact" style="font-size:13px;color:var(--muted);text-decoration:none;">📞 Wasiliana Nasi</a>
+          <a href="terms.html" style="font-size:13px;color:var(--muted);text-decoration:none;">📋 Masharti</a>
+          <a href="terms.html#tab-privacy" style="font-size:13px;color:var(--muted);text-decoration:none;">🔒 Faragha</a>
+        </div>
+      </div>
+
+      <!-- Wasiliana -->
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:var(--white);margin-bottom:14px;letter-spacing:0.5px;">MAWASILIANO</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:13px;color:var(--muted);">📧 info@tradelink.co.tz</span>
+          <span style="font-size:13px;color:var(--muted);">📱 +255 700 000 000</span>
+          <span style="font-size:13px;color:var(--muted);">📍 Dar es Salaam, TZ</span>
+          <span style="font-size:13px;color:var(--muted);">🕐 Jumatatu–Ijumaa 8–6pm</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div style="
+      border-top:1px solid var(--border);
+      padding-top:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px;">
+      <p style="font-size:12px;color:var(--muted);">
+        © 2026 <span style="color:var(--green);">Tradelink Tanzania</span> · Haki zote zimehifadhiwa
+      </p>
+      <div style="display:flex;gap:20px;">
+        <a href="terms.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Masharti</a>
+        <a href="terms.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Faragha</a>
+        <a href="terms.html" style="font-size:12px;color:var(--muted);text-decoration:none;">Wasiliana</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="utils.js"></script>
+<script>
+  function showTab(name) {
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-"+name).classList.add("active");
+    event.target.classList.add("active");
+  }
+
+  // Auto-open tab from URL hash
+  window.addEventListener("DOMContentLoaded", function() {
+    let hash = window.location.hash.replace("#","");
+    if (hash === "tab-privacy" || hash === "tab-about" || hash === "tab-contact") {
+      let name = hash.replace("tab-","");
+      document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(hash).classList.add("active");
+      document.querySelector(`[onclick="showTab('${name}')"]`).classList.add("active");
+    }
+  });
+
+  function sendMessage() {
+    let name    = document.getElementById("cName").value.trim();
+    let contact = document.getElementById("cContact").value.trim();
+    let subject = document.getElementById("cSubject").value;
+    let message = document.getElementById("cMessage").value.trim();
+    if (!name || !contact || !subject || !message)
+      return showAlert("msgAlert","Tafadhali jaza sehemu zote!","error");
+    showAlert("msgAlert","✓ Ujumbe wako umetumwa! Tutawasiliana nawe hivi karibuni.","success");
+    document.getElementById("cName").value = "";
+    document.getElementById("cContact").value = "";
+    document.getElementById("cSubject").value = "";
+    document.getElementById("cMessage").value = "";
+  }
+</script>
+</body>
+</html>

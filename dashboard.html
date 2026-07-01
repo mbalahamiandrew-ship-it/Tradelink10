@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashibodi – Tradelink</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .page-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+    }
+
+    /* Welcome banner */
+    .welcome {
+      background: linear-gradient(135deg,rgba(0,166,81,0.18),rgba(0,166,81,0.04));
+      border: 1px solid rgba(0,166,81,0.22);
+      border-radius: 18px;
+      padding: 30px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .welcome h2 { font-size: clamp(18px,4vw,24px); font-weight: 900; margin-bottom: 4px; }
+    .welcome h2 span { color: var(--green); }
+    .welcome p { color: var(--muted); font-size: 14px; }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 20px;
+    }
+    .stat-card .num {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-card .lbl { font-size: 13px; color: var(--muted); }
+
+    /* Section */
+    .dash-section { margin-bottom: 32px; }
+    .dash-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .dash-section-header h3 { font-size: 18px; font-weight: 800; }
+
+    /* Listing row */
+    .listing-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .row-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+    .row-emoji { font-size: 34px; flex-shrink: 0; }
+    .row-info { min-width: 0; }
+    .row-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-meta { font-size: 12px; color: var(--muted); }
+    .row-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .row-price { font-size: 16px; font-weight: 900; color: var(--green); white-space: nowrap; }
+    .btn-delete {
+      background: rgba(220,50,50,0.1);
+      border: 1px solid rgba(220,50,50,0.2);
+      color: var(--red);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 36px;
+    }
+    .btn-delete:hover { background: rgba(220,50,50,0.22); }
+
+    /* Profile card */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .profile-avatar {
+      width: 64px; height: 64px;
+      background: rgba(0,166,81,0.15);
+      border: 2px solid rgba(0,166,81,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+    .profile-info h4 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .profile-info p  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* Logout btn in topbar */
+    .logout-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 36px;
+    }
+    .logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 52px 20px;
+      color: var(--muted);
+    }
+    .empty .e-icon { font-size: 52px; margin-bottom: 14px; }
+    .empty h3 { color: var(--white); font-size: 17px; margin-bottom: 8px; }
+    .empty p  { font-size: 14px; margin-bottom: 22px; }
+
+    @media (max-width: 600px) {
+      .page-wrap  { padding: 20px 14px 60px; }
+      .stats-row  { grid-template-columns: 1fr 1fr; }
+      .welcome    { padding: 22px 18px; }
+      .row-right  { width: 100%; justify-content: flex-end; }
+    }
+    @media (max-width: 380px) {
+      .stats-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px;">
+    <a href="index.html" class="logo">TRADE<span>LINK</span></a>
+    <div class="nav-btns" id="navBtns" style="flex-shrink:0;"></div>
+  </div>
+  <div class="nav-search" style="width:100%;">
+    <input type="text" id="navSearchInput" placeholder="Tafuta bidhaa, huduma..."
+      onkeyup="if(event.key==='Enter'){window.location.href='listings.html?q='+encodeURIComponent(this.value)}"/>
+    <button onclick="window.location.href='listings.html?q='+encodeURIComponent(document.getElementById('navSearchInput').value||'')">🔍</button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+  <!-- Welcome -->
+  <div class="welcome">
+    <div>
+      <h2>Habari, <span id="wName"></span>! 👋</h2>
+      <p>Dhibiti matangazo yako na ufuatilie biashara yako hapa.</p>
+    </div>
+    <a href="post-listing.html" class="btn-primary">+ Weka Tangazo Jipya</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="num" id="statCount">0</div>
+      <div class="lbl">Matangazo Yangu</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statViews">0</div>
+      <div class="lbl">Maoni (Wiki)</div>
+    </div>
+    <div class="stat-card">
+      <div class="num" id="statSince">—</div>
+      <div class="lbl">Mwanachama Tangu</div>
+    </div>
+  </div>
+
+  <!-- My listings -->
+  <div class="dash-section">
+    <div class="dash-section-header">
+      <h3>Matangazo Yangu</h3>
+      <a href="listings.html" style="font-size:13px;color:var(--green);font-weight:700;">
+        Ona Yote →
+      </a>
+    </div>
+    <div id="myListings"></div>
+  </div>
+
+  <!-- Profile -->
+  <div class="dash-section">
+    <div class="dash-section-header">
+      <h3>Wasifu Wangu</h3>
+    </div>
+    <div class="profile-card">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-info">
+        <h4 id="profileName"></h4>
+        <p id="profileDetails"></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer style="background:#0a1520;border-top:1px solid rgba(255,255,255,0.07);padding:0;margin-top:0;">
+  <div style="max-width:1100px;margin:0 auto;padding:48px 28px 28px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;">
+      <div>
+        <div style="font-size:22px;font-weight:900;margin-bottom:12px;">TRADE<span style="color:#00A651;">LINK</span></div>
+        <p style="font-size:13px;color:#8A9BB0;line-height:1.7;margin-bottom:16px;max-width:280px;">Jukwaa la biashara la Tanzania linaloounganisha wanunuzi na wauzaji nchini yote.</p>
+        <div style="display:flex;gap:8px;">
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">👍</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">📸</a>
+          <a href="#" style="background:rgba(255,255,255,0.07);border-radius:8px;padding:8px 12px;font-size:16px;text-decoration:none;">🎵</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">VIUNGO</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">🏠 Nyumbani</a>
+          <a href="listings.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📋 Matangazo</a>
+          <a href="post-listing.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">➕ Weka Tangazo</a>
+          <a href="dashboard.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">👤 Dashibodi</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">MSAADA</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">ℹ️ Kuhusu Sisi</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📞 Wasiliana</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">📋 Masharti</a>
+          <a href="terms.html" style="font-size:13px;color:#8A9BB0;text-decoration:none;">🔒 Faragha</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-size:13px;font-weight:800;color:#FFFFFF;margin-bottom:14px;">MAWASILIANO</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:13px;color:#8A9BB0;">📧 info@tradelink.co.tz</span>
+          <span style="font-size:13px;color:#8A9BB0;">📱 +255 700 000 000</span>
+          <span style="font-size:13px;color:#8A9BB0;">📍 Dar es Salaam, TZ</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:12px;color:#8A9BB0;">© 2026 <span style="color:#00A651;">Tradelink Tanzania</span> · Haki zote zimehifadhiwa</p>
+      <div style="display:flex;gap:20px;">
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Masharti</a>
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Faragha</a>
+        <a href="terms.html" style="font-size:12px;color:#8A9BB0;text-decoration:none;">Wasiliana</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="utils.js"></script>
+<script>
+  // Guard — must be logged in
+  let user = getSession();
+  if (!user) window.location.href = "login.html";
+
+  // Fill in user info
+  document.getElementById("wName").textContent       = user.firstName;
+  document.getElementById("statSince").textContent   = user.joinDate;
+  document.getElementById("profileName").textContent =
+    user.firstName + " " + user.lastName;
+  document.getElementById("profileDetails").innerHTML =
+    `📞 ${user.phone}<br>✉️ ${user.email}<br>📍 ${user.region || "Tanzania"}`;
+
+  // Load this user's listings
+  function loadMyListings() {
+    let all  = getListings();
+    let mine = all.filter(l => l.phone === user.phone);
+
+    document.getElementById("statCount").textContent  = mine.length;
+    document.getElementById("statViews").textContent  = mine.length * 14;
+
+    let container = document.getElementById("myListings");
+    container.innerHTML = "";
+
+    if (mine.length === 0) {
+      container.innerHTML = `
+        <div class="empty">
+          <div class="e-icon">📭</div>
+          <h3>Bado hujaweka tangazo lolote</h3>
+          <p>Weka tangazo lako la kwanza na uanze kupata wanunuzi.</p>
+          <a href="post-listing.html" class="btn-primary">
+            + Weka Tangazo la Kwanza
+          </a>
+        </div>`;
+      return;
+    }
+
+    // Show newest first
+    mine.sort((a,b) => b.id - a.id).forEach(function(l) {
+      let emoji = getCategoryEmoji(l.category);
+      container.innerHTML += `
+        <div class="listing-row" id="row-${l.id}">
+          <div class="row-left">
+            <div class="row-emoji">${emoji}</div>
+            <div class="row-info">
+              <div class="row-title">${l.name}</div>
+              <div class="row-meta">📍 ${l.region} · ${l.date} · ${formatPrice(l.price)}</div>
+            </div>
+          </div>
+          <div class="row-right">
+            <div class="row-price">${formatPrice(l.price)}</div>
+            <button class="btn-delete" onclick="deleteListing(${l.id})">🗑 Futa</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  function deleteListing(id) {
+    if (!confirm("Una uhakika unataka kufuta tangazo hili?")) return;
+
+    let all     = getListings();
+    let updated = all.filter(l => l.id !== id);
+    saveListings(updated);
+
+    let row = document.getElementById("row-" + id);
+    if (row) row.style.opacity = "0";
+    setTimeout(() => {
+      if (row) row.remove();
+      loadMyListings();
+    }, 300);
+  }
+
+  function logout() {
+    clearSession();
+    window.location.href = "login.html";
+  }
+
+  loadMyListings();
+</script>
+</body>
+</html>
